@@ -1,0 +1,31 @@
+export const baseRoom = {
+  id: 'base-studio',
+  name: 'Pokój dzienny',
+  gridSize: 10,
+  tileWidth: 64,
+  tileHeight: 32,
+  colors: {
+    floorLight: '#ebd0a4',
+    floorDark: '#dfc08e',
+    floorEdgeLeft: '#b99765',
+    floorEdgeRight: '#9e7d4f',
+    wallLeft: '#89a3b2',
+    wallRight: '#9bb3c1',
+    wallStripe: '#56a8a2',
+    wallTopRim: '#c5d5de',
+  },
+  // Meble: gx, gy = pozycja na siatce; w, d = rozmiar w kafelkach; h = wysokość w px
+  furniture: [
+    { name: 'Regał', gx: 0.15, gy: 0.4, w: 1.15, d: 2.0, h: 92, top: '#d69f66', left: '#b87f47', right: '#9c6835' },
+    { name: 'Kosz', gx: 0.25, gy: 4.3, w: 0.75, d: 0.75, h: 22, top: '#cbd5e1', left: '#94a3b8', right: '#64748b' },
+    { name: 'Biurko', gx: 0.15, gy: 5.4, w: 1.75, d: 3.4, h: 40, top: '#d69f66', left: '#b87f47', right: '#9c6835' },
+    { name: 'Monitor', gx: 0.55, gy: 6.6, w: 0.45, d: 1.2, h: 68, top: '#e2e8f0', left: '#94a3b8', right: '#64748b' },
+    { name: 'Krzesło', gx: 2.15, gy: 6.5, w: 1.15, d: 1.15, h: 36, top: '#56a8a2', left: '#b87f47', right: '#9c6835' },
+    { name: 'Stolik z tel.', gx: 2.2, gy: 0.2, w: 1.1, d: 1.1, h: 32, top: '#c9935b', left: '#a6723e', right: '#87592c' },
+    { name: 'Konsola', gx: 5.1, gy: 1.5, w: 1.0, d: 0.9, h: 12, top: '#e2e8f0', left: '#cbd5e1', right: '#94a3b8' },
+    { name: 'Szafka RTV', gx: 6.4, gy: 0.2, w: 2.8, d: 1.15, h: 20, top: '#c9935b', left: '#a6723e', right: '#87592c' },
+    { name: 'Telewizor', gx: 6.8, gy: 0.5, w: 2.0, d: 0.45, h: 54, top: '#94a3b8', left: '#64748b', right: '#475569' },
+    { name: 'Stolik kawowy', gx: 4.4, gy: 4.1, w: 3.1, d: 1.5, h: 20, top: '#a5d8e6', left: '#7aa7b8', right: '#5e8899' },
+    { name: 'Fotel', gx: 4.4, gy: 6.4, w: 1.75, d: 1.75, h: 34, top: '#a87046', left: '#8a5732', right: '#6e4223' },
+  ],
+};

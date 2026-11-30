@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="pl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <title>Koci Pokój</title>
+  </head>
+  <body>
+    <!-- Widok 1: Pokój izometryczny -->
+    <main id="room-view" class="view">
+      <canvas id="room-canvas"></canvas>
+      <div class="room-top-bar">
+        <button id="cats-drawer-btn" class="top-pill-btn">W pokoju: 0/0</button>
+        <button id="reset-cam-btn" class="top-pill-btn">Wyśrodkuj</button>
+      </div>
+    </main>
+
+    <!-- Widok 2: Nauka (wycentrowany timer + Paw Coiny) -->
+    <section id="timer-view" class="view hidden">
+      <div class="paw-badge">
+        Paw Coiny: <strong id="paw-coins-count">0</strong>
+      </div>
+
+      <div class="timer-center-box">
+        <span class="timer-label">1 min nauki = 1 Paw Coin</span>
+        <div id="timer-display">00:00</div>
+        <span id="next-coin-hint" class="next-coin-hint">Następny Paw Coin za: 60s</span>
+        <div class="timer-controls">
+          <button id="toggle-timer-btn" class="btn primary">Start</button>
+          <button id="reset-timer-btn" class="btn secondary">Reset</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Widok 3: Ekwipunek (zakładki Koty / Akcesoria + skrzynki po 1 PC) -->
+    <section id="inventory-view" class="view hidden">
+      <div class="subtab-bar">
+        <button id="subtab-cats-btn" class="subtab-btn active">Koty</button>
+        <button id="subtab-acc-btn" class="subtab-btn">Akcesoria</button>
+      </div>
+
+      <div class="box-top-panel">
+        <div class="box-top-stats">
+          <span id="box-panel-title">Skrzynki z kotami: <strong id="box-count">0</strong></span>
+          <span>Paw Coiny: <strong id="inv-paw-coins">0</strong></span>
+        </div>
+        <div class="box-controls">
+          <button id="buy-box-btn" class="btn secondary">Kup skrzynkę (1 PC)</button>
+          <button id="open-box-btn" class="btn primary">Otwórz skrzynkę</button>
+        </div>
+      </div>
+
+      <div class="inventory-header">
+        <h2 id="inventory-title">Ekwipunek kotów</h2>
+        <span id="inventory-stats" class="inventory-stats">0 kotów (0 w pokoju)</span>
+      </div>
+      <div id="inventory-grid" class="inventory-grid"></div>
+    </section>
+
+    <!-- Modal otwierania skrzynki w stylu CS:GO -->
+    <div id="case-modal" class="modal-overlay hidden">
+      <div class="case-box">
+        <h3 id="case-title">Otwieranie skrzynki</h3>
+        <div id="case-viewport" class="case-viewport">
+          <div class="case-pointer"></div>
+          <div id="case-strip" class="case-strip"></div>
+        </div>
+
+        <div id="case-result" class="case-result hidden">
+          <div id="result-preview" class="result-preview"></div>
+          <div id="result-name" class="result-name"></div>
+          <div id="result-rarity" class="result-rarity"></div>
+          <div class="result-actions">
+            <button id="result-primary-btn" class="btn primary">Dodaj do pokoju</button>
+            <button id="close-case-btn" class="btn secondary">Zostaw w ekwipunku</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Modal wyboru kota do założenia akcesorium -->
+    <div id="equip-modal" class="modal-overlay hidden">
+      <div class="equip-box">
+        <div class="equip-header">
+          <div>
+            <h3>Wybierz kota</h3>
+            <span id="equip-acc-name" class="equip-subtitle"></span>
+          </div>
+          <button id="close-equip-btn" class="btn small secondary">Anuluj</button>
+        </div>
+        <div id="equip-cats-list" class="equip-cats-list"></div>
+      </div>
+    </div>
+
+    <!-- Dolny pasek nawigacji (3 karty) -->
+    <nav class="bottom-nav">
+      <button id="nav-timer-btn" class="nav-btn">Nauka</button>
+      <button id="nav-room-btn" class="nav-btn active">Pokój</button>
+      <button id="nav-inventory-btn" class="nav-btn">Ekwipunek</button>
+    </nav>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
